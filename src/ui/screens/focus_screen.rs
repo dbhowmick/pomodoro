@@ -159,7 +159,6 @@ impl Render for FocusScreen {
         });
 
         div()
-            .font_family("Noto Sans")
             .flex()
             .flex_col()
             .items_center()

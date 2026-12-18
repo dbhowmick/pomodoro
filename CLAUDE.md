@@ -59,7 +59,7 @@ These APIs differ from what most examples online show:
 - **gpui 0.3.0**
   - `cx.open_window(...)` returns a `Task<Result<WindowHandle<_>>>`. It must be awaited (inside `cx.spawn`) or detached. If the task is dropped, the window never opens.
   - Subscriptions such as `cx.on_window_closed` return a `Subscription`, which must be `.detach()`ed to stay registered.
-  - The default font family `.SystemUIFont` maps to "IBM Plex Sans" on Linux, so the UI sets `.font_family("Noto Sans")` explicitly.
+  - The UI sets no font, so it uses `.SystemUIFont`: the native system font on macOS, but "IBM Plex Sans" on Linux. When that is not installed, GPUI logs a "failed to load font" warning and falls back through a built-in list (Helvetica, Segoe UI, Ubuntu, Adwaita Sans, Cantarell, Noto Sans, DejaVu Sans, Arial).
 - **Window decorations**: the window requests client-side decorations, so `ui/components/title_bar.rs` draws its own drag area and minimise/close buttons. It renders nothing when the platform provides server-side decorations. The window is `is_resizable: false`, so there is no resize-edge handling.
 - **rodio 0.23** (names changed in 0.22): `OutputStream` became `MixerDeviceSink`, opened with `DeviceSinkBuilder::open_default_sink()`. `Sink` became `Player`, created with `Player::connect_new(sink.mixer())`. MP3 decoding is gapless by default.
 

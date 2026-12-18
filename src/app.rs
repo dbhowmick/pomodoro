@@ -37,6 +37,8 @@ pub fn run() {
                 |_window, cx| cx.new(|_cx| FocusScreen::new(audio)),
             );
 
+            cx.activate(true);
+
             cx.spawn(async move |cx| {
                 if let Err(err) = opened.await {
                     error!("Could not open the main window: {err}");

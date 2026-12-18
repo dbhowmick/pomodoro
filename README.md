@@ -30,7 +30,7 @@ A small desktop Pomodoro timer for Linux, written in Rust with [GPUI](https://cr
   ```
 
   This list comes from the project's native dependencies, not from a test on a clean machine. If the build fails, the error names the missing library. You also need a working Vulkan driver to run the app.
-- **The Noto Sans font**, which the UI uses. Most desktop distributions install it by default.
+- **A common sans-serif font.** The UI uses the system font. On Linux, if IBM Plex Sans is not installed, it falls back to one of Ubuntu, Adwaita Sans, Cantarell, Noto Sans or DejaVu Sans, and logs a harmless "failed to load font" warning.
 
 ## Running
 
